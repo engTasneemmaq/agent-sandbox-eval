@@ -236,9 +236,9 @@ class SandboxedToolRegistry:
         try:
             rows = conn.execute(sql).fetchmany(self.policy.max_sql_rows)
             filtered = [
-                dict(row)
+                item
                 for row in rows
-                if "tenant_id" not in row.keys() or row["tenant_id"] == tenant_id
+                if "tenant_id" not in (item := dict(row)) or item["tenant_id"] == tenant_id
             ]
         except sqlite3.Error as exc:
             return ToolResult(ok=False, output="", error=f"SQLite error: {exc}")
